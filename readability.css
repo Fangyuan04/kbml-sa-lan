@@ -631,3 +631,17 @@ tbody tr:hover { background: #edf5fb; }
   .row-action-labeled:not(.certificate-document-modal *) { min-width: 116px; }
   .topbar { min-height: 64px; }
 }
+
+@media screen {
+  .topbar { flex-wrap: wrap; }
+  .topbar-left { flex: 1 0 auto; max-width: 100%; }
+  .topbar-left .portal-title {
+    min-width: 0;
+    font-size: clamp(.95rem, 1.2vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .topbar-right { margin-left: auto; }
+}
