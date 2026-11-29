@@ -4,7 +4,7 @@
 export const STATUS = Object.freeze({draft:'Bản nháp',submitted:'Đã ghi nhận',reviewing:'Đang đối chiếu',supplement:'Cần cập nhật',verified:'Đã đối chiếu',archived:'Đã lưu trữ'});
 export const STAGES = Object.freeze({planned:'Dự kiến đến',berthed:'Đã cập bến',loading:'Đang làm hàng',completed:'Hoàn tất làm hàng',departed:'Đã rời bến'});
 export const PORTS = Object.freeze(['Bến mẫu Đồng Tranh','Bến mẫu Gò Gia','Bến mẫu Cái Mép','Bến mẫu Thị Vải']);
-export const CARGOS = Object.freeze(['Cát xây dựng','Đá xây dựng','Clinker','Thép cuộn','Phân bón','Lúa gạo','Xi măng','Hàng khác']);
+export const CARGOS = Object.freeze(['Cát xây dựng','Đá xây dựng','Clinker','Thép cuộn','Phân bón','Lúa gạo','Xi măng','Than','Hàng khác']);
 export const STORAGE_KEY = 'kbml.can-gio.v2.state';
 const DAY = 86400000;
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -290,7 +290,7 @@ export function metrics(state,days=30,now=new Date()) {
   const within=value=>validTime(value)&&new Date(value).getTime()>=start&&new Date(value).getTime()<=end;
   const series=Array.from({length:days},(_,i)=>({date:localDate(start+i*DAY),arrivals:0,departures:0}));
   const bucket=new Map(series.map(row=>[row.date,row]));
-  const cargoMap=new Map();let arrivals=0,departures=0,cargoTons=0,cargoUnloadedTons=0,cargoLoadedTons=0,cargoTeu=0,containers=0,cargoUnloadedTeu=0,cargoLoadedTeu=0,containersUnloaded=0,containersLoaded=0,invalidCargoEntries=0;
+  const cargoMap=new Map([['Than',0]]);let arrivals=0,departures=0,cargoTons=0,cargoUnloadedTons=0,cargoLoadedTons=0,cargoTeu=0,containers=0,cargoUnloadedTeu=0,cargoLoadedTeu=0,containersUnloaded=0,containersLoaded=0,invalidCargoEntries=0;
   // Deduplicate by voyage ID: arrival and departure declarations never add cargo twice.
   const voyages=[...new Map(state.voyages.map(v=>[v.id,v])).values()];
   for(const v of voyages) {
