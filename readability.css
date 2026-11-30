@@ -733,8 +733,10 @@ tbody tr:hover { background: #edf5fb; }
   .hero .start-actions .btn .icon { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
 }
 @media screen and (max-width: 1100px) {
-  .topbar { grid-template-areas: "menu bar title title" "menu bar sub sub" "menu bar right right"; }
-  .topbar-right { justify-content: flex-start; }
+  /* Cụm vai trò + chuông + 308 luôn nằm cố định bên phải, không rơi xuống dòng dưới */
+  .topbar { grid-template-areas: "menu bar title right" "menu bar sub right"; }
+  .topbar-right { justify-content: flex-end; align-self: center; }
+  .topbar-right .role-switch { min-width: 0; width: 210px; }
 }
 @media screen and (max-width: 700px) {
   .topbar { padding: 12px 16px; column-gap: 12px; }
