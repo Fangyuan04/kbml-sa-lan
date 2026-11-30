@@ -645,3 +645,36 @@ tbody tr:hover { background: #edf5fb; }
   }
   .topbar-right { margin-left: auto; }
 }
+
+
+/* Thanh đầu trang: tên cổng nổi bật, các chức năng gom gọn bên phải */
+@media screen {
+  .topbar {
+    flex-wrap: nowrap; align-items: center; gap: 20px;
+    min-height: 92px; padding: 14px 32px;
+    background: #fff; border-bottom: 1px solid #dfe7ee;
+  }
+  .topbar-left { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 14px; }
+  .portal-heading { display: flex; flex-direction: column; min-width: 0; padding-left: 16px; border-left: 4px solid #c9a227; }
+  .topbar-left .portal-title {
+    font-size: clamp(1.25rem, 1.65vw, 1.75rem); font-weight: 800; line-height: 1.2;
+    color: #102b46; letter-spacing: -.01em; white-space: nowrap; overflow: visible;
+  }
+  .portal-sub { margin-top: 4px; font-size: clamp(.875rem, .95vw, 1rem); font-weight: 500; color: #4a6680; line-height: 1.35; }
+  .topbar-right { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; margin-left: 0; }
+  .topbar-right .global-search input { width: 190px; }
+  .topbar-right .role-switch { min-height: 44px; }
+  .topbar-right .icon-btn { width: 44px; height: 44px; }
+}
+@media screen and (max-width: 1280px) {
+  .topbar { flex-wrap: wrap; row-gap: 12px; }
+  .topbar-left { flex: 1 1 100%; }
+  .topbar-right { margin-left: auto; }
+}
+@media screen and (max-width: 700px) {
+  .topbar { flex-wrap: nowrap; padding: 12px 16px; min-height: 72px; }
+  .topbar-left { flex: 1 1 auto; }
+  .portal-heading { padding-left: 12px; border-left-width: 3px; }
+  .topbar-left .portal-title { font-size: 1.125rem; white-space: normal; }
+  .portal-sub { font-size: .8125rem; }
+}
