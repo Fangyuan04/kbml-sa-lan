@@ -678,3 +678,76 @@ tbody tr:hover { background: #edf5fb; }
   .topbar-left .portal-title { font-size: 1.125rem; white-space: normal; }
   .portal-sub { font-size: .8125rem; }
 }
+
+
+/* 30-11: Thanh đầu trang kiểu chữ lớn in hoa + khung "Thao tác nhanh" nền trắng */
+@media screen {
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 4px minmax(0, 1fr) auto;
+    grid-template-areas: "menu bar title title" "menu bar sub right";
+    column-gap: 18px; row-gap: 8px; align-items: center;
+    padding: 18px 32px; min-height: 0;
+    background: #f7f9fb; border-bottom: 1px solid #e3e9ef;
+  }
+  .topbar::before { content: ""; grid-area: bar; align-self: stretch; background: #c9a227; border-radius: 1px; }
+  .topbar-left, .portal-heading { display: contents; }
+  .topbar-left .menu-toggle { grid-area: menu; }
+  .portal-heading { border: 0; padding: 0; }
+  .topbar-left .portal-title {
+    grid-area: title; font-size: clamp(1.5rem, 2.9vw, 2.75rem); font-weight: 900;
+    text-transform: uppercase; letter-spacing: -.005em; line-height: 1.1;
+    color: #102b46; white-space: normal; overflow: visible;
+  }
+  .portal-sub { grid-area: sub; margin: 0; font-size: clamp(.9rem, 1.15vw, 1.125rem); font-weight: 700; color: #5a7590; }
+  .topbar-right { grid-area: right; display: flex; align-items: center; gap: 14px; margin: 0; }
+  .topbar-right .header-sep, .topbar-right .profile-text, .topbar-right .global-search { display: none; }
+  .topbar-right .role-switch { min-height: 48px; min-width: 230px; border-radius: 10px; font-size: 1rem; }
+  .topbar-right .icon-btn { width: 48px; height: 48px; border: 1px solid #d5dfe8; border-radius: 10px; background: #fff; }
+  .topbar-right .avatar {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    background: #e3f2ea; color: #17693f; font-weight: 800; font-size: .95rem;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px #e1e8ee;
+  }
+
+  .hero {
+    background: #fff; color: #102b46; min-height: 0; padding: 26px 24px;
+    border: 1px solid #e3e9ef; border-radius: 18px; box-shadow: 0 1px 3px #102b460d;
+  }
+  .hero:after, .hero .hero-art, .hero .eyebrow { display: none; }
+  .hero-text { max-width: none; width: 100%; }
+  .hero h2:not(.certificate-document-modal *) {
+    margin: 0 0 22px 4px; padding-left: 14px; border-left: 5px solid #d4a017;
+    font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 800; text-transform: uppercase;
+    letter-spacing: .01em; line-height: 1.15; color: #12304a;
+  }
+  .hero .start-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero .start-actions .btn:not(.certificate-document-modal *) {
+    display: flex; flex-direction: row; align-items: center; min-height: 68px; padding: 10px 14px; justify-content: center; gap: 10px; white-space: normal; text-align: left; line-height: 1.25;
+    border-radius: 12px; font-size: clamp(.95rem, 1.05vw, 1.125rem); font-weight: 700;
+    background: #fff; color: #102b46; border: 1.5px solid #b3c3d3;
+  }
+  .hero .start-actions .btn:first-child { background: #173a59; border-color: #173a59; color: #fff; }
+  .hero .start-actions .btn:hover { border-color: #173a59; }
+  .hero .start-actions .btn:first-child:hover { background: #0f2c46; }
+  .hero .start-actions .btn .icon { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
+}
+@media screen and (max-width: 1100px) {
+  .topbar { grid-template-areas: "menu bar title title" "menu bar sub sub" "menu bar right right"; }
+  .topbar-right { justify-content: flex-start; }
+}
+@media screen and (max-width: 700px) {
+  .topbar { padding: 12px 16px; column-gap: 12px; }
+  .topbar-left .portal-title { font-size: 1.3rem; }
+  .portal-sub { font-size: .8125rem; }
+  .topbar-right .role-switch { min-width: 0; flex: 1; }
+  .hero .start-actions { grid-template-columns: 1fr; }
+}
+@media screen and (min-width: 1101px) {
+  .hero-row { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+@media screen and (max-width: 700px) {
+  .topbar { grid-template-areas: "menu bar title right" "menu bar sub sub"; align-items: start; }
+  .topbar-left .menu-toggle, .topbar-right { align-self: center; }
+  .topbar-right .icon-btn, .topbar-right .avatar { width: 42px; height: 42px; }
+}
